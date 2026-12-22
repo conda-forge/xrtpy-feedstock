@@ -1,47 +1,56 @@
 {% set name = "xrtpy" %}
-{% set version = "0.2.0" %}
+{% set version = "0.6.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/xrtpy-{{ version }}.tar.gz
-  sha256: aa54ad311858dd9ffa6ac959d92b7f86907791436c45e76226e2fae51ea70dc3
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/xrtpy-{{ version }}.tar.gz
+  sha256: a49bf89d327efcb56482f24292058ff8726b60d5575aba11505d8644432d947f
 
 build:
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
 
 requirements:
   host:
-    - python >=3.8
-    - setuptools-scm
+    - python {{ python_min }}
     - pip
+    - uv-build >=0.13.7,<0.14
   run:
-    - python >=3.8
-    - astropy >=4.3.1
-    - cached-property >=1.5.2
-    - matplotlib-base >=3.3.0
-    - numpy >=1.20.0
-    - packaging
-    - scipy >=1.5.0
-    - sunpy >=2.0.0
+    - python >={{ python_min }}
+    - astropy-base >=6
+    - lmfit >=1.2.2
+    - matplotlib-base >=3.7
+    - numpy >=1.24
+    - scikit-image >=0.21
+    - scipy >=1.11.1
+    - sunpy >=5.1
 
 test:
   imports:
     - xrtpy
+    - xrtpy.image_correction
+    - xrtpy.response
+    - xrtpy.util
+    - xrtpy.xrt_dem_iterative
   commands:
     - pip check
   requires:
+    - python {{ python_min }}
     - pip
 
 about:
   home: https://github.com/HinodeXRT/xrtpy
-  summary: XRTpy is Python package for analyzing data from the X-Ray Telescope instrument onboard the Hinode spacecraft.
+  summary: XRTpy is a Python package for analyzing data from the X-Ray Telescope instrument onboard the Hinode spacecraft.
   license: BSD-2-Clause
-  license_file: LICENSE
+  license_file:
+    - LICENSE
+    - licenses/PlasmaPy_license.md
+  doc_url: https://xrtpy.readthedocs.io
+  dev_url: https://github.com/HinodeXRT/xrtpy
 
 extra:
   recipe-maintainers:
